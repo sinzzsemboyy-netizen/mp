@@ -1,0 +1,395 @@
+
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Food Triple Match 2D Modern</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="game-container">
+
+  <!-- MENU UTAMA -->
+
+  <div class="screen menu-screen" id="menuScreen">
+
+    <div class="logo-container">
+
+      <div class="game-title">
+        TRASH HUNTER
+      </div>
+
+      <div class="logo-icon">
+        🍰 🍩 🍬
+      </div>
+
+    </div>
+
+    <button class="btn-2d btn-primary"
+            onclick="startGame(1)">
+      PLAY GAME 🎮
+    </button>
+
+    <button class="btn-2d btn-success"
+            onclick="openModal('levelModal')">
+      LEVEL SELECT 🎯
+    </button>
+
+    <button class="btn-2d btn-secondary"
+            onclick="openModal('settingsModal')">
+      SETTINGS ⚙️
+    </button>
+
+  </div>
+
+
+  <!-- GAME -->
+
+  <div class="screen hidden" id="gameScreen">
+
+    <div class="header">
+
+      <div class="top-bar">
+
+        <button class="btn-icon-only"
+                onclick="showMainMenu()">
+          ➔
+        </button>
+
+        <div>
+
+          <div class="level-title" id="levelTitle">
+            LEVEL 1
+          </div>
+
+          <div class="level-subtitle">
+            TRIPLE MATCH
+          </div>
+
+        </div>
+
+        <button class="btn-icon-only"
+                onclick="openModal('settingsModal')">
+          ⚙️
+        </button>
+
+      </div>
+
+      <div class="slot-bar-top">
+
+        <div class="slot-bar" id="slotBar"></div>
+
+      </div>
+
+      <div class="timer-container">
+
+        <div class="timer-number" id="timerNumber">
+          90
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="board-container"
+         id="boardContainer">
+    </div>
+
+
+    <div class="controls">
+
+      <button class="btn-powerup"
+              onclick="useShuffle()">
+
+        <span class="btn-badge" id="shuffleCount">
+          3
+        </span>
+
+        <span class="power-icon">
+          🔀
+        </span>
+
+        <span>Shuffle</span>
+
+      </button>
+
+
+      <button class="btn-powerup time-powerup"
+              onclick="useMoreTime()">
+
+        <span class="btn-badge" id="timeCount">
+          3
+        </span>
+
+        <span class="power-icon">
+          ⏰
+        </span>
+
+        <span>+30s</span>
+
+      </button>
+
+
+      <button class="btn-powerup"
+              onclick="useHint()">
+
+        <span class="btn-badge" id="hintCount">
+          3
+        </span>
+
+        <span class="power-icon">
+          💡
+        </span>
+
+        <span>Hint</span>
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- SETTINGS -->
+
+  <div class="modal hidden" id="settingsModal">
+
+    <div class="modal-content">
+
+      <div class="modal-title">
+        PENGATURAN
+      </div>
+
+      <div class="setting-row">
+
+        <span>🎵 Musik</span>
+
+        <label class="switch">
+
+          <input type="checkbox"
+                 id="musicToggle"
+                 checked
+                 onchange="toggleMusic()">
+
+          <span class="slider"></span>
+
+        </label>
+
+      </div>
+
+
+      <div class="setting-row">
+
+        <span>🔊 Efek Suara</span>
+
+        <label class="switch">
+
+          <input type="checkbox"
+                 id="sfxToggle"
+                 checked
+                 onchange="toggleSFX()">
+
+          <span class="slider"></span>
+
+        </label>
+
+      </div>
+
+
+      <button class="btn-2d btn-primary"
+              onclick="closeModal('settingsModal')">
+        TUTUP
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- LEVEL SELECT -->
+
+  <div class="modal hidden" id="levelModal">
+
+    <div class="modal-content">
+
+      <div class="modal-title">
+        PILIH LEVEL
+      </div>
+
+
+      <button class="btn-2d btn-primary"
+              onclick="selectLevel(1)">
+        LEVEL 1
+        <span class="level-number">
+          39 TILE
+        </span>
+      </button>
+
+
+      <button class="btn-2d btn-success"
+              onclick="selectLevel(2)">
+        LEVEL 2
+        <span class="level-number">
+          78 TILE
+        </span>
+      </button>
+
+
+      <button class="btn-2d btn-primary"
+              onclick="selectLevel(3)">
+        LEVEL 3
+        <span class="level-number">
+          120 TILE
+        </span>
+      </button>
+
+
+      <button class="btn-2d btn-success"
+              onclick="selectLevel(4)">
+        LEVEL 4
+        <span class="level-number">
+          138 TILE
+        </span>
+      </button>
+
+
+      <button class="btn-2d btn-primary"
+              onclick="selectLevel(5)">
+        LEVEL 5
+        <span class="level-number">
+          159 TILE
+        </span>
+      </button>
+
+
+      <!-- TOMBOL RESTART -->
+
+      <button class="btn-2d btn-primary"
+              onclick="restartProgress()">
+        RESTART LEVEL 🔄
+      </button>
+
+
+      <button class="btn-2d btn-secondary"
+              onclick="closeModal('levelModal')">
+        BATAL
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- WIN MODAL -->
+
+  <div class="modal hidden" id="winModal">
+
+    <div class="modal-content">
+
+      <div class="modal-title">
+        LEVEL SELESAI!
+      </div>
+
+
+      <div class="stars-container">
+
+        <svg class="star-svg" viewBox="0 0 24 24">
+          <path d="M12 1.7l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.47l-6.18 3.25L7 13.84l-5-4.87 6.91-1L12 1.7z"/>
+        </svg>
+
+        <svg class="star-svg" viewBox="0 0 24 24">
+          <path d="M12 1.7l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.47l-6.18 3.25L7 13.84l-5-4.87 6.91-1L12 1.7z"/>
+        </svg>
+
+        <svg class="star-svg" viewBox="0 0 24 24">
+          <path d="M12 1.7l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.47l-6.18 3.25L7 13.84l-5-4.87 6.91-1L12 1.7z"/>
+        </svg>
+
+      </div>
+
+
+      <div class="victory-msg" id="winMessage">
+        Kamu berhasil!
+      </div>
+
+
+      <!-- LANJUT LEVEL -->
+
+      <button class="btn-2d btn-success"
+              id="nextLevelBtn"
+              onclick="nextLevelAction()">
+        LEVEL 2 ▶️
+      </button>
+
+
+      <!-- RESTART SETELAH LEVEL 5 -->
+
+      <button class="btn-2d btn-primary hidden"
+              id="restartLevelBtn"
+              onclick="restartProgress()">
+        RESTART LEVEL 🔄
+      </button>
+
+
+      <button class="btn-2d btn-secondary"
+              onclick="closeModal('winModal');showMainMenu()">
+        MENU UTAMA 🏠
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- LOSE MODAL -->
+
+  <div class="modal hidden" id="loseModal">
+
+    <div class="modal-content">
+
+      <div class="modal-title lose-title">
+        GAME OVER!
+      </div>
+
+      <div class="lose-icon">
+        💔
+      </div>
+
+      <div class="victory-msg" id="loseReason">
+        Waktu habis!
+      </div>
+
+      <button class="btn-2d btn-primary"
+              onclick="closeModal('loseModal');startGame(currentLevel)">
+        COBA LAGI 🔄
+      </button>
+
+      <button class="btn-2d btn-secondary"
+              onclick="closeModal('loseModal');showMainMenu()">
+        MENU UTAMA 🏠
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<audio id="bgmusik"
+       src="aset/musik geme.mp3"
+       loop>
+</audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>
